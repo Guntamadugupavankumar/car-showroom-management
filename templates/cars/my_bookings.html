@@ -1,0 +1,29 @@
+{% include 'base.html' %}
+{% block content %}
+
+<h2 style="text-align:center;margin-top:20px;">My Test Drive Bookings</h2>
+<table style="width:80%;margin:20px auto;border-collapse:collapse;"> 
+    <tr> <th style="border:1px solid #ccc;padding:8px;">Car</th> 
+        <th style="border:1px solid #ccc;padding:8px;">Date</th> 
+        <th style="border:1px solid #ccc;padding:8px;">Time</th> 
+        <th style="border:1px solid #ccc;padding:8px;">Phone</th> 
+        <th style="border:1px solid #ccc;padding:8px;">Email</th> 
+        <th style="border:1px solid #ccc;padding:8px;">Booked On</th> 
+        
+    </tr> {% for b in bookings %} 
+    <tr> 
+        <td style="border:1px solid #ccc;padding:8px;">{{ b.product_name }}</td> 
+        <td style="border:1px solid #ccc;padding:8px;">{{ b.date|date:"Y-m-d" }}</td> 
+        <td style="border:1px solid #ccc;padding:8px;">{{ b.timing }}</td> 
+        <td style="border:1px solid #ccc;padding:8px;">{{ b.phone }}</td> 
+        <td style="border:1px solid #ccc;padding:8px;">{{ b.email }}</td> 
+        <td style="border:1px solid #ccc;padding:8px;">{{ b.booked_on|date:"Y-m-d H:i"}}</td> 
+    </tr> 
+    {% empty %} 
+    <tr> 
+        <td colspan="5" style="text-align:center;border:1px solid #ccc;padding:8px;"> No bookings yet. </td> 
+    </tr> 
+        {% endfor %} 
+</table>
+
+{% endblock%}

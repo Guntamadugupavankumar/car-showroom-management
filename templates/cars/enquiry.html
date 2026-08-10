@@ -1,0 +1,95 @@
+{% extends 'cars/navbar.html' %}
+<style>
+
+</style>
+{% block content %}
+<style>
+    body {
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  font-family: "Poppins", sans-serif;
+}
+
+h1 {
+  color: #006064;
+  text-align: center;
+  text-decoration: underline;
+}
+
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-success {
+  background: linear-gradient(45deg, #009688, #4db6ac);
+  border: none;
+}
+
+.btn-success:hover {
+  background: linear-gradient(45deg, #00796b, #26a69a);
+}
+
+.alert {
+  background-color: #b2dfdb;
+  color: #004d40;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+</style>
+
+<div class="container">
+    <div class="jumbotron">
+        <h1>Enquiry Form</h1>
+        <br>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="">User Name</label>
+                <input type="text" value="{{ request.user.username }}" class="form-control" disabled>
+            </div>
+            <br>
+            <div class="form-group">
+                <label for="">Phone No</label>
+                <input type="text" value="{{ request.user.userregisteration.phone }}" class="form-control" disabled>
+            </div>
+            <br>
+            <div class="form-group">
+                <label for="">Email</label>
+                <input type="text" value="{{ request.user.email }}" class="form-control" disabled>
+            </div>
+            <br>
+            <div class="form-group">
+                <!-- <label for="">Consern</label> -->
+                 <h4>Consern</h4>
+                 {{ form.consern }}
+            </div>
+            <br>
+            <div class="text-center">
+                <button type="submit" class="btn btn-success">Enquiry</button>
+            </div>
+        </form>
+        <br>
+        {% if success %}
+          <div class="alert alert-success text-center p-4" >
+            <h2>👍 Request Received</h2>
+            <p>Your request has been recorded.Please wait for our team to contect you</p>
+            <a href="{% url 'home' %}" class="btn btn-primary mt-3">🏠Home</a>
+          </div>
+        {% endif %}
+        <!-- {% if message %}
+        <div class="mt-3">
+            {% for message in messages %}
+                <div class="alert alert-success text-center p-4">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %} -->
+    </div>
+</div>
+
+
+{% endblock %}

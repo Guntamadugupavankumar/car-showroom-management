@@ -1,0 +1,91 @@
+{% extends 'cars/navbar.html' %}
+
+{% block content %}
+<style>
+    body {
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  font-family: "Poppins", sans-serif;
+}
+
+h1 {
+  color: #ad1457;
+  text-align: center;
+  text-decoration: underline;
+}
+
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #c2185b, #ec407a);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #ad1457, #e91e63);
+}
+
+</style>
+
+<div class="container">
+    <div class="jumbotron">
+        <h1>Book Your Test Drive</h1>
+        <!-- <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <p>Product Name : {{ form.product_name }}</p>
+            <p>User Name : {{ user.username }}</p>
+            <p>Email : {{ user.email}}</p>
+            <p>Phone : {{ user.userregisteration.phone }}</p>
+            <p></p>
+            <button type="submit">Book Test Drive</button>
+        </form>
+        {% if book %}
+            <div class="alert alert-success mt-3">
+                <strong>Booking Successfull</strong>
+            </div>
+        {% endif %} -->
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="">Product Name</label>
+                <input type="text" value="{{ product.product_name }}" class="form-control" disabled>
+            </div>
+            <div class="form-group">
+                <label for="">User Name</label>
+                <input type="text" value="{{ request.user.username }}" class="form-control" disabled>
+            </div>
+            <div class="form-group">
+                <label for="">Email</label>
+                <input type="text" value="{{ request.user.email }}" class="form-control" disabled>
+            </div>
+             <div class="form-group">
+                <label for="">Phone No</label>
+                <input type="text" value="{{ request.user.userregisteration.phone }}" class="form-control" disabled>
+            </div>
+            <br>
+            <div class="form-group">
+                <label for="">Date</label>
+                {{ form.date}}
+            </div>
+            <br>
+            <div class="form_group">
+                <label for="">Timing</label>
+                {{ form.timing }}
+            </div>
+            <br>
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Book Test Drive</button>
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+
+
+{% endblock %}

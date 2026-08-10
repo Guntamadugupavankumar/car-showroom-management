@@ -1,0 +1,131 @@
+{% extends 'rent/base.html' %}
+
+{% block content %}
+<style>
+    /* ================================
+   RENTAL CAR LIST PAGE
+================================ */
+body {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1 {
+  text-align: center;
+  color: #0d47a1;
+  text-decoration: underline;
+  font-weight: 600;
+  margin-top: 30px;
+}
+
+.container {
+  padding: 30px;
+}
+
+/* Buttons (5-seater / 7-seater) */
+.btn-primary {
+  background: linear-gradient(45deg, #1976d2, #42a5f5);
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #1565c0, #2196f3);
+  transform: scale(1.05);
+}
+
+/* Card styling for car list */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+.card-img-top {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #fafafa;
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+}
+
+.card-body {
+  text-align: center;
+}
+
+.card-body p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  color: #1a237e;
+}
+
+.card-body a.btn {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 180px;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+</style>
+
+<div class="container">
+    <div class="jumbotron">
+        <h1 style="text-align: center;">Choose Your Cars For Rental</h1>
+    <br>
+    <div class="row">
+        <div class="col-12 d-flex justify-content-center gap-5">
+            <a href="?seat=2" class="btn btn-primary btn-lg">2 seater</a>
+            <a href="?seat=4" class="btn btn-primary btn-lg">4 Seater</a>
+            <a href="?seat=5" class="btn btn-primary btn-lg">5 Seater</a>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        {% if carss %}
+            {% for car in carss %}
+                <div class="col-md-4">
+                    <div class="card mb-3">
+                        {% if car.carimg %}
+                             <img src="{{ car.carimg.url }}" alt="{{ car.car_name }}" class="card-img-top" style="height: 300px; width: 100%;
+                             object-fit: contain ">
+                        {% endif %}
+                        <div class="card card-body">
+                            <a href="{% url 'details' id=car.id %}" class="btn btn-primary">{{ car.car_name }}</a>
+                            <p class="card-text">Company: {{ car.company }}</p>
+                            <p class="card-text">Total Km Driven: {{ car.total_km_driven }}</p>
+                            <p class="card-text">Rating: {{ car.rating }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+             <p style="text-align: center;">No Cars selected. Please choose 2, 4 or 5 seater.</p>
+        {% endif %}
+    </div>
+</div>
+</div>
+{% endblock %}

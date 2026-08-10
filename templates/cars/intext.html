@@ -1,0 +1,109 @@
+{% extends 'cars/navbar.html' %}
+
+{% block content %}
+<style>
+    body {
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  font-family: "Poppins", sans-serif;
+}
+
+h1 {
+  color: #e65100;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.btn {
+  background: linear-gradient(45deg, #ff7043, #ff9800);
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+}
+
+.btn:hover {
+  background: linear-gradient(45deg, #f4511e, #fb8c00);
+  transform: scale(1.05);
+}
+
+</style>
+<br>
+<br>
+<div class="container">
+    <div class="jumbotron">
+        <h1>Products Details</h1>
+            <div class="card-body">
+                    <h5 class="card-text">product_name:{{ pro.product_name }}</h5>
+                    <h5>Color: {{ pro.color }}</h5>
+                    <h5>Fuel_Type: {{ pro.fuel_type }}</h5>
+                    <h5>Seat_Capacity: {{ pro.seat_capacity }}</h5>
+                    <h5>CC: {{ pro.cc }}</h5>
+                    <h5>Miliege: {{ pro.miliege }}</h5>
+                    <h5>Price: {{ pro.price }}</h5>
+            </div>
+        
+    </div>
+ </div>
+
+
+
+ <div class="container">
+    <div class="jumbotron">
+        <h1>This is Interior Products</h1>
+        <div class="row">
+            {% for i in prod.productsint.all %}
+              <div class="col-md-4">
+                <div class="card" style="width: 18rem;">
+                    {% if i.interior %}
+                        <img src="{{ i.interior.url }}" alt=""
+                        class="card-body">
+                    {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+        </div>
+    </div>
+ </div>
+ <hr>
+ <br>
+ <div class="container">
+    <div class="jumbotron">
+        <h1>This is Product Exterior</h1>
+        <div class="row">
+            {% for e in prod1.productsext.all %}
+              <div class="col-md-4">
+                <div class="card" style="width: 18rem;">
+                    {% if e.exterior %}
+                        <img src="{{ e.exterior.url }}" alt=""
+                        class="card-body">
+                    {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+        </div>
+    </div>
+ </div>
+ <hr>
+ <center>
+            <a href="{% url 'calculate' id=prod1.id %}" class="btn btn-info"  style=" border: 2px solid black;">Calculate Final Price</a>
+            <a href="{% url 'testdrive' id=pro.id %}" class="btn btn-secondary" style=" border: 2px solid black;">Book a Test Drive</a>
+            <a href="{% url 'enquiry' id=prod.id %}" class="btn btn-warning" style=" border: 2px solid black;">Make an Enquiry</a>
+</center>
+
+
+
+
+
+
+{% endblock %}

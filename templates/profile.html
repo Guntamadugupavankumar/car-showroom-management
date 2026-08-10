@@ -1,0 +1,119 @@
+
+{% include 'base.html' %}
+<style>
+  body {
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+.bumbotron {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #1e3a8a;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+h2 {
+  color: #374151;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.profile-left {
+  padding-right: 20px;
+}
+
+.profile-right {
+  text-align: center;
+}
+
+.profile-right p {
+  font-weight: 600;
+  color: #585e6a;
+  margin-bottom: 16px;
+}
+
+img {
+  height: 260px;
+  width: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #8ba492;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn-danger {
+  margin-top: 20px;
+  background: #dc2626;
+  border: none;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 768px) {
+  .bumbotron {
+    padding: 24px;
+  }
+
+  img {
+    height: 200px;
+    width: 200px;
+    margin-top: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 15px;
+  }
+}
+</style>
+{% block content %} 
+    <div class="container">
+        <div class="bumbotron">
+            <div class="row">
+                <div class="col-md-6">
+                <h1>{{ user.username }}'s profile</h1>
+                <br>
+                <h2><b>Email: </b>{{ user.email }}</h2> 
+                <h2><b>Doorno: </b> {{ user.userregisteration.doorno }}</h2>
+                <h2><b>Street: </b> {{ user.userregisteration.street }}</h2>
+                <h2><b>Landmark: </b> {{ user.userregisteration.landmark }}</h2>
+                <h2><b>City: </b> {{ user.userregisteration.city }}</h2>
+                <h2><b>State: </b> {{ user.userregisteration.state }}</h2>
+
+                <a href="{% url 'update' %}" class="btn btn-danger">Edit profile</a>
+            </div>
+            <div class="col-md-6">
+                {% if user.userregisteration.userpic %}
+                      <img src="{{ user.userregisteration.userpic.url }}" alt="no img">
+                {% endif %}
+            </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

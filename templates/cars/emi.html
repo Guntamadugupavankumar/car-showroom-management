@@ -1,0 +1,53 @@
+{% extends 'cars/navbar.html' %}
+
+{% block content %}
+<style>
+    body {
+  background: linear-gradient(135deg, #ede7f6, #d1c4e9);
+  font-family: "Poppins", sans-serif;
+}
+
+h1 {
+  color: #4a148c;
+  text-align: center;
+  text-decoration: underline;
+}
+
+form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-info {
+  background: linear-gradient(45deg, #7b1fa2, #ab47bc);
+  border: none;
+  color: white;
+}
+
+.btn-info:hover {
+  background: linear-gradient(45deg, #6a1b9a, #9c27b0);
+}
+
+</style>
+
+
+<div class="container">
+    <div class="jumbotron">
+        <h1>Calculate the EMI</h1>
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="submit" class="btn btn-info" value="Calculate">
+        </form>
+
+        {% if emp_p %}
+             <div class="alert alert-success mt-3">
+                <strong>Monthly EMI:</strong> Monthly_EMI = {{ emp_p }}
+             </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

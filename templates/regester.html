@@ -1,0 +1,107 @@
+
+{% include 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %} 
+<style>
+    body {
+  background: linear-gradient(135deg, #ede7f6, #d1c4e9);
+  font-family: "Poppins", sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #4a148c;
+  text-decoration: underline;
+  margin-bottom: 20px;
+}
+
+.container {
+  padding-top: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+input[type="submit"] {
+  background: linear-gradient(45deg, #7b1fa2, #ab47bc);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 25px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+input[type="submit"]:hover {
+  background: linear-gradient(45deg, #6a1b9a, #9c27b0);
+}
+
+</style>
+    <div class="container">
+        <div class="jumbotron">
+            <div class="card card-body">
+                {% if register %}
+                   <div class="card card-body">
+                    <h1>Thankyou for registeration</h1>
+                    <p>please proceed to <a href="{% url 'login' %}">Login</a></p>
+                   </div>
+                {% else %}
+                  <form enctype="multipart/form-data" method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.username | as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.email | as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.password | as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form1.doorno | as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form1.street | as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form1.landmark | as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form1.phone | as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form1.city | as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form1.state | as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form1.userpic | as_crispy_field }}
+                        </div>
+                    </div>
+                    {{ form1.captcha }}
+                    <br>
+                    <input type="submit" value="REGISTER">
+                </form>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

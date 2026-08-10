@@ -1,0 +1,83 @@
+
+{% include 'base.html' %}
+
+
+{% block content %} 
+<style>
+  body {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1 {
+  color: #0d47a1;
+  text-align: center;
+  text-decoration: underline;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.carousel-inner img {
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.btn {
+  background: linear-gradient(45deg, #1976d2, #42a5f5);
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 12px 30px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #1565c0, #2196f3);
+}
+
+</style>
+    <h1 style="text-align: center; font-family: Verdana, Geneva, Tahoma, sans-serif; text-decoration: underline;">Welcome to Home Page</h1>
+    <br>
+      {% load static %}
+      <div class="container">
+        <div class="jumbotron">
+           <div id="carouselExample" class="carousel slide">
+              <div class="carousel-inner">
+               <div class="carousel-item active">
+                 <img src="{% static 'images/home car 1.jpeg' %}" class="d-block w-100" style="height: 600px; border: 5px solid rgb(96, 172, 196);" alt="...">
+               </div>
+               <div class="carousel-item">
+                 <img src="{% static 'images/home car 3.jpg' %}" class="d-block w-100" style="height: 600px; border: 5px solid black;" alt="...">
+               </div>
+               <div class="carousel-item">
+                 <img src="{% static 'images/home.car.png' %}" class="d-block w-100" style="height: 600px; border:5px solid rgb(207, 89, 89);" alt="...">
+               </div>
+               </div>
+               <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+               </button>
+               <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+               </button>
+            </div>
+            <br>
+            <div class="row">
+              <div class="col-12 d-flex justify-content-center gap-5">
+                <a href="{% url 'companylist' %}" class="btn btn-primary btn-lg" style="border: 3px solid black;">Buy</a>
+                <a href="{% url 'rentdet' %}" class="btn btn-primary btn-lg" style="border: 3px solid black;">Rent</a>
+              </div>
+            </div>
+        </div>
+      </div>
+
+{% endblock %}
