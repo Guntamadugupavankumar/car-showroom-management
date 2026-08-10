@@ -24,15 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-nl%gboq=9@+w9%@vi@jd%+#y!ru&k1xn1b*ha5o5di1=rwetr8'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-ALLOWED_HOSTS = [
-    ".vercel.app",
-    "localhost",
-    "127.0.0.1",
-]
 
-CSRF_TRUSTED_ORIGINS = [
-    "https://*.vercel.app",
-]
 
 
 # Application definition
@@ -51,10 +43,11 @@ INSTALLED_APPS = [
     'crispy_bootstrap5',
     'django_recaptcha',
 ]
-#captcha
 
-RECAPTCHA_PUBLIC_KEY = '6LdK1LYrAAAAABcvmHn7qywC144JMoxWuUehyyi5'
-RECAPTCHA_PRIVATE_KEY = '6LdK1LYrAAAAAMkLTHLZTvpEF-iFn4XsFh2XfjcQ'
+import os
+
+RECAPTCHA_PUBLIC_KEY = os.environ.get("RECAPTCHA_PUBLIC_KEY")
+RECAPTCHA_PRIVATE_KEY = os.environ.get("RECAPTCHA_PRIVATE_KEY")
 
 
 CRISPY_TEMPLATE_PACK= 'bootstrap5'
