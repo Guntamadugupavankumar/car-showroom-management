@@ -24,18 +24,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-nl%gboq=9@+w9%@vi@jd%+#y!ru&k1xn1b*ha5o5di1=rwetr8'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
 ALLOWED_HOSTS = [
-    "car-management-roan.vercel.app",
-    "showroom-flax-sigma.vercel.app",
+    ".vercel.app",
     "localhost",
     "127.0.0.1",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://car-management-roan.vercel.app",
-    "https://showroom-flax-sigma.vercel.app",
+    "https://*.vercel.app",
 ]
 
 
