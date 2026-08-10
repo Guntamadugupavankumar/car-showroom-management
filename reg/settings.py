@@ -43,11 +43,10 @@ INSTALLED_APPS = [
     'crispy_bootstrap5',
     'django_recaptcha',
 ]
+#captcha
 
-import os
-
-RECAPTCHA_PUBLIC_KEY = os.environ.get("RECAPTCHA_PUBLIC_KEY")
-RECAPTCHA_PRIVATE_KEY = os.environ.get("RECAPTCHA_PRIVATE_KEY")
+RECAPTCHA_PUBLIC_KEY = '6LdK1LYrAAAAABcvmHn7qywC144JMoxWuUehyyi5'
+RECAPTCHA_PRIVATE_KEY = '6LdK1LYrAAAAAMkLTHLZTvpEF-iFn4XsFh2XfjcQ'
 
 
 CRISPY_TEMPLATE_PACK= 'bootstrap5'
